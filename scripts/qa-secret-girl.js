@@ -16,7 +16,7 @@ if (video && video.width !== 1440) failures.push(`width ${video.width}`);
 if (video && video.height !== 2560) failures.push(`height ${video.height}`);
 if (video) {
   const [num, den] = (video.avg_frame_rate || '0/1').split('/').map(Number);
-  const fps = den ? num / den : 0;
+  const fps = den ? num / den : num;
   if (Math.abs(fps - 30) > 0.01) failures.push(`fps ${fps}`);
 }
 if (duration < 120 || duration > 145) failures.push(`duration ${duration}`);
