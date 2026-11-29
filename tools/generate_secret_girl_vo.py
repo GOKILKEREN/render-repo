@@ -19,7 +19,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 EPISODE = ROOT / "src" / "episodes" / "secret-girl" / "episode.json"
 OUT = ROOT / "public" / "secret-girl"
 VOICE = "en-US-AvaMultilingualNeural"
-RATE = "+35%"
+RATE = "+25%"
 
 
 def build_alignment(text: str, words: list[dict]) -> dict:

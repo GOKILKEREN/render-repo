@@ -73,7 +73,16 @@ def main() -> None:
         a = round(start * FPS)
         b = max(a + 1, round(end * FPS))
         length = b - a
-        segments.append({"shot": sid, "a": a, "b": b, "t0": 0, "t1": length, "line": beat["text"]})
+        look = None
+        if 11 <= i <= 14:
+            look = "rain"
+        elif i == 20:
+            look = "memory"
+        elif 29 <= i <= 32:
+            look = "reveal"
+        elif i in (4, 5, 7, 8, 17, 18, 27):
+            look = "clue"
+        segments.append({"shot": sid, "a": a, "b": b, "t0": 0, "t1": length, "look": look, "line": beat["text"]})
         shots.append({
             "id": sid,
             "size": beat["size"],
@@ -88,13 +97,18 @@ def main() -> None:
         return segments[n - 1]["a"] if 1 <= n <= len(segments) else 0
 
     fx = [
-        {"f": frame(11), "kind": "flash", "color": "#EAF4F4"},
-        {"f": frame(11) + 8, "kind": "flash", "color": "#FFE7B0"},
+        {"f": frame(4), "kind": "flash", "color": "#DCEAEA", "o": 0.35},
+        {"f": frame(7), "kind": "shake", "len": 6, "amp": 8},
+        {"f": frame(11), "kind": "flash", "color": "#EAF4F4", "o": 0.9},
+        {"f": frame(11) + 8, "kind": "flash", "color": "#FFE7B0", "o": 0.7},
         {"f": frame(12), "kind": "shake", "len": 10, "amp": 16},
         {"f": frame(13), "kind": "shake", "len": 14, "amp": 22},
-        {"f": frame(13) + 4, "kind": "flash", "color": "#FFFFFF", "o": 0.55},
-        {"f": frame(29), "kind": "flash", "color": "#FFF3DC", "o": 0.6},
-        {"f": frame(29) + 3, "kind": "shake", "len": 8, "amp": 10},
+        {"f": frame(13) + 4, "kind": "flash", "color": "#FFFFFF", "o": 0.7},
+        {"f": frame(18), "kind": "flash", "color": "#FFE7B0", "o": 0.35},
+        {"f": frame(27), "kind": "flash", "color": "#FFFFFF", "o": 0.5},
+        {"f": frame(29), "kind": "flash", "color": "#FFF3DC", "o": 0.85},
+        {"f": frame(29) + 2, "kind": "flash", "color": "#FFFFFF", "o": 0.35},
+        {"f": frame(29) + 3, "kind": "shake", "len": 10, "amp": 12},
     ]
 
     total = max(1, round((padded[-1][1] + 0.90) * FPS))
