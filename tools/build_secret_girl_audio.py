@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the three audio stems for "Secret Girl..." from the planned timeline.
 
-Voice is the ElevenLabs take. Music and effects are synthesized here (rain, knocks, bell, net,
+Voice is the Edge neural TTS take. Music and effects are synthesized here (rain, knocks, bell, net,
 footsteps, cups, thunder, paper, chair, low strings). No external samples, no licensing surprises.
 The final loudness pass happens in the workflow after Remotion has mixed the stems.
 """
@@ -52,6 +52,8 @@ def add_at(dst: np.ndarray, t: float, sig: np.ndarray, gain: float = 1.0) -> Non
     i = int(t * SR)
     if i >= len(dst):
         return
+    if sig.ndim == 1:
+        sig = np.stack([sig, sig], axis=1)
     j = min(len(dst), i + len(sig))
     dst[i:j] += sig[:j - i] * gain
 
