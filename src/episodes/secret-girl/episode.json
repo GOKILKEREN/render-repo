@@ -9,7 +9,7 @@
   "voice": {
     "provider": "edge-tts",
     "id": "en-US-AvaMultilingualNeural",
-    "rate": "+5%"
+    "rate": "+35%"
   },
   "cast": [
     "haru",

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Turn the ElevenLabs character alignment into the episode timeline.
+"""Turn the Edge neural TTS character alignment into the episode timeline.
 
 The committed timeline is an estimate. This script replaces it in the cloud with the real speech
 boundaries, then adds one frame of air around each beat so cuts do not clip consonants.
