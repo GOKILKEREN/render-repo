@@ -1,5 +1,6 @@
 node_modules/
 out/
+artifacts/
 __pycache__/
 sound/mix.wav
 sound/mix_stems/
