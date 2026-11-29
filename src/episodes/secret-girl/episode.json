@@ -9,7 +9,7 @@
   "voice": {
     "provider": "edge-tts",
     "id": "en-US-AvaMultilingualNeural",
-    "rate": "+35%"
+    "rate": "+25%"
   },
   "cast": [
     "haru",
@@ -30,14 +30,14 @@
     {
       "n": 2,
       "beat": "Setup",
-      "text": "We are early risers. We dry rice, haul water, mend fences, and keep night watch in shifts.",
+      "text": "We dry rice, haul water, mend fences, and keep night watch.",
       "size": "wide montage",
       "picture": "Dawn montage: rice on mats, buckets at the well, fence repair, watch lanterns cleaned."
     },
     {
       "n": 3,
       "beat": "Rule",
-      "text": "The watch had one rule. If something knocks after midnight, do not open. Shine the light.",
+      "text": "One rule: if something knocks after midnight, do not open. Shine the light.",
       "size": "medium close",
       "picture": "Watchman's hand on a lantern; the rule is shown, never written; the lane stays dark behind him."
     },
@@ -65,7 +65,7 @@
     {
       "n": 7,
       "beat": "Knock 2",
-      "text": "The next knock came at the rice barn. The door was open. The sacks were stacked by the door, neat as a shop.",
+      "text": "The next knock came at the rice barn. The door stood open. Sacks were stacked by it, neat as a shop.",
       "size": "wide",
       "picture": "Rice barn at night; door ajar; sacks stacked neatly; watchmen enter low and slow."
     },
@@ -79,7 +79,7 @@
     {
       "n": 9,
       "beat": "Meeting",
-      "text": "The village met. Old rules: leave a lamp. Do not say your name. Do not answer the third knock after midnight.",
+      "text": "The village met. Old rules: leave a lamp. Do not say your name. Do not answer the third knock.",
       "size": "wide",
       "picture": "Communal hall; lanterns; elders speak; listeners lean in; no text, only faces and gestures."
     },
@@ -107,16 +107,16 @@
     {
       "n": 13,
       "beat": "Chase",
-      "text": "A small figure in a yellow dress ran through the rain. The net caught Pak Haru. The girl kept running.",
+      "text": "A small figure in yellow ran through rain. The net caught Haru. The figure kept running.",
       "size": "dynamic wide",
-      "picture": "Rain-blurred small figure; net drops on Pak Haru; bell clatters; girl slips between flashlight beams."
+      "picture": "Rain-blurred silhouette only; net drops on Haru; bell clatters; figure slips between flashlight beams; no face, no dress detail."
     },
     {
       "n": 14,
       "beat": "Escape",
-      "text": "The girl slipped into the empty house at the end of the lane.",
+      "text": "It slipped into the empty house at the lane's end.",
       "size": "wide",
-      "picture": "Empty house door swings; wet small footprints cross the threshold; flashlights arrive late."
+      "picture": "Empty house door swings; wet small footprints cross the threshold; flashlights arrive late; no figure visible."
     },
     {
       "n": 15,
@@ -142,9 +142,9 @@
     {
       "n": 18,
       "beat": "Discovery",
-      "text": "Behind a curtain of sacks, a small bed. A doll. A small feverish girl, breathing fast.",
+      "text": "Behind the sacks, a small bed. A doll. A feverish breath under a thin blanket.",
       "size": "medium",
-      "picture": "Sacks pulled aside; nest of blankets; doll; small girl curled up; shallow fast breathing."
+      "picture": "Sacks pulled aside; nest of blankets; doll; blanket hump only; no face, no clear child until the reveal."
     },
     {
       "n": 19,
@@ -198,7 +198,7 @@
     {
       "n": 26,
       "beat": "Wait",
-      "text": "The storm stopped. The lane stayed quiet. The lanterns burned. The rice still went cold.",
+      "text": "The storm stopped. The lane stayed quiet. Lanterns burned. Rice went cold.",
       "size": "wide",
       "picture": "Wide lane; full table in foreground; steam leaves the rice; nobody speaks."
     },

@@ -271,7 +271,8 @@ export const S11: React.FC<ShotProps> = ({ t }) => {
       {cast(HARU, { x: 730, y: G(1.4, 1480), scale: 1.4, yaw: -0.4, expr: 'shock', armR: { a: 64, b: 20 } }, 0.7)}
       {[0, 1].map((i) => <React.Fragment key={i}>{cast(extraLook(i + 1), { x: 470 + i * 120, y: G(1.2, 1500), scale: 1.2, yaw: 0.2, expr: 'worried' }, 0.5)}</React.Fragment>)}
       <Fog x={520} y={1300} t={t} n={5} o={0.16} s={1.5} />
-      <Rain t={t} o={0.55} seed={12} />
+      <Rain t={t} o={0.85} seed={12} />
+      <PaperVeil o={0.26} />
     </g>
   );
 };
@@ -293,14 +294,15 @@ export const S12: React.FC<ShotProps> = ({ t }) => {
       <Beam x={900} y={1300} tx={430} ty={1160} w={70} o={0.35} flip={-1} />
       <Beam x={760} y={1220} tx={250} ty={1500} w={60} o={0.25} />
       <Knock x={520} y={1170} t={t - 20} n={3} s={1.0} o={0.6} />
-      <Rain t={t} o={0.45} seed={19} />
+      <Rain t={t} o={0.75} seed={19} />
+      <PaperVeil o={0.2} />
     </g>
   );
 };
 
 // ---------- 13: the chase ----------
 export const S13: React.FC<ShotProps> = ({ t }) => {
-  const girl = walkPose(360 - t * 1.6, t * 0.8, 1540, 1.05, { expr: 'worried', armL: { a: 48, b: 30 }, armR: { a: 42, b: 34 } }, -1);
+  const sx = 360 - t * 1.6;
   const haru = poseAt(t, [
     { f: 0, p: { x: 700, y: G(1.55, 1510), scale: 1.55, yaw: -0.4, armR: { a: 90, b: -20 }, expr: 'shock' } },
     { f: 24, p: { x: 680, y: G(1.55, 1510), scale: 1.55, tilt: -18, expr: 'shock' }, ease: easeOut },
@@ -312,21 +314,24 @@ export const S13: React.FC<ShotProps> = ({ t }) => {
       <Lane t={t} rain={1} lights={0.45} emptyEnd={1} />
       <Beam x={160} y={1160} tx={520} ty={1400} w={90} o={0.4} />
       <Beam x={930} y={1180} tx={600} ty={1380} w={80} o={0.35} flip={-1} />
-      {cast(GIRL, { ...girl, ...faceAt(t, [[0, 'worried']]) }, 0.5, 'rimL')}
+      <g filter="url(#vblur14)" opacity={0.62}>
+        <Silhouette x={sx} y={1540} s={1.0} o={0.55} flip={-1} />
+      </g>
       {cast(HARU, { ...haru, ...faceAt(t, [[0, 'shock'], [56, 'oops']]) }, 0.6)}
       <g transform={`translate(700 1120) rotate(${-18 + t * 0.4})`}>
         <Net x={0} y={0} w={300} h={190} o={0.9} />
       </g>
       <Bell x={560} y={1460} s={0.8} swing={30} />
       <Fog x={540} y={1450} t={t} n={5} o={0.12} s={1.7} />
-      <Rain t={t} o={0.6} seed={23} />
+      <Rain t={t} o={0.85} seed={23} />
+      <PaperVeil o={0.24} />
     </g>
   );
 };
 
 // ---------- 14: the empty house ----------
 export const S14: React.FC<ShotProps> = ({ t }) => {
-  const p = walkPose(300 + t * 1.1, t * 0.7, 1560, 0.95, { expr: 'worried' }, 1);
+  const sx = 300 + t * 1.1;
   return (
     <g transform={vT(540, 960, kf(t, [[0, 1.0], [104, 1.07]]))}>
       <VillageDefs />
@@ -336,11 +341,13 @@ export const S14: React.FC<ShotProps> = ({ t }) => {
           <ellipse key={i} cx={500 + i * 18 + Math.sin(i) * 8} cy={1560 - i * 26} rx={12 - i * 0.6} ry={5} fill="#5A4A3A" opacity={0.5} />
         ))}
       </g>
-      {cast(GIRL, { ...p, ...faceAt(t, [[0, 'worried']]) }, 0.4, 'rimL')}
+      <g filter="url(#vblur24)" opacity={0.45}>
+        <Silhouette x={sx} y={1560} s={0.9} o={0.38} />
+      </g>
       <Beam x={160} y={1200} tx={620} ty={1420} w={90} o={0.35} />
       <Knock x={760} y={1180} t={t - 40} n={3} s={0.7} o={0.3} />
-      <Rain t={t} o={0.35} seed={27} />
-      <PaperVeil o={0.18} />
+      <Rain t={t} o={0.55} seed={27} />
+      <PaperVeil o={0.3} />
     </g>
   );
 };
@@ -386,19 +393,19 @@ export const S17: React.FC<ShotProps> = ({ t }) => (
 
 // ---------- 18: the girl behind the sacks ----------
 export const S18: React.FC<ShotProps> = ({ t }) => {
-  const girl = poseAt(t, [
-    { f: 0, p: { x: 560, y: G(0.95, 1450), scale: 0.95, yaw: 0.2, expr: 'tired', armL: { a: 20, b: 30 }, armR: { a: 18, b: 32 } } },
-    { f: 80, p: { headTilt: 6, expr: 'tired', blink: 0.3 }, ease: easeInOut },
-  ]);
   return (
     <g transform={vT(540, 1000, kf(t, [[0, 1.02], [128, 1.1]]))}>
       <VillageDefs />
       <EmptyHouse x={540} y={1430} s={1.15} t={t} dust={0.5} drawings={0.35} bed={1} sacks={1} />
-      {cast(GIRL, girl, 0.3, 'rimL')}
+      <g filter="url(#vblur14)" opacity={0.32}>
+        <Silhouette x={560} y={1450} s={0.72} o={0.32} />
+      </g>
+      <Blanket x={560} y={1450} s={1.15} />
       <Doll x={650} y={1450} s={1.1} rot={12} />
       {cast(SARI, { x: 300, y: G(1.35, 1500), scale: 1.35, yaw: 0.5, expr: 'shock', armL: { a: 48, b: 20 } }, 0.6)}
       <Beam x={260} y={1100} tx={560} ty={1360} w={90} o={0.4} />
-      <Fog x={540} y={1450} t={t} n={4} o={0.08} s={1.4} />
+      <Fog x={540} y={1450} t={t} n={4} o={0.12} s={1.4} />
+      <PaperVeil o={0.22} />
     </g>
   );
 };
@@ -419,7 +426,7 @@ export const S19: React.FC<ShotProps> = ({ t }) => {
       </g>
       {cast(SARI, { ...p, ...faceAt(t, [[0, 'neutral'], [54, 'shock'], [110, 'worried'], [166, 'tired']]) }, 0.5, 'rimL')}
       <Chair x={720} y={1500} s={1.2} empty={0.7} />
-      {cast(GIRL, { x: 790, y: G(0.75, 1450), scale: 0.75, yaw: -0.2, expr: 'tired' }, 0.2)}
+      <Doll x={790} y={1450} s={0.8} rot={8} />
       <Beam x={220} y={980} tx={520} ty={1300} w={100} o={0.3} />
       <Fog x={540} y={1430} t={t} n={3} o={0.06} s={1.3} />
     </g>
@@ -597,6 +604,8 @@ export const S29: React.FC<ShotProps> = ({ t }) => {
       <VillageDefs />
       <Hall x={540} y={1450} s={1.1} t={t} lamps={1.25} table={1} door={0.5} />
       <Table x={540} y={1490} w={640} s={1.1} cloth={1} />
+      <Beam x={540} y={1160} tx={540} ty={1420} w={150} o={0.16 + 0.2 * climb} />
+      <PaperVeil o={0.14 * (1 - climb)} />
       <g transform={`translate(${540} ${1560}) rotate(${-6 * (1 - climb)})`}>
         <Chair x={0} y={0} s={1.05} small={1} empty={0.85} />
       </g>
