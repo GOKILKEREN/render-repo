@@ -3,5 +3,6 @@ import { rewind } from './rewind';
 import { copyPaste } from './copy-paste';
 import { tenSecondGills } from './ten-second-gills';
 import { besiHilang } from './besi-hilang';
+import { secretGirl } from './secret-girl';
 
-export const EPISODES = [rewind, copyPaste, tenSecondGills, besiHilang];
+export const EPISODES = [rewind, copyPaste, tenSecondGills, besiHilang, secretGirl];

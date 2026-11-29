@@ -1,0 +1,244 @@
+{
+  "id": "SecretGirl",
+  "slug": "secret-girl",
+  "title": ["SECRET", "GIRL..."],
+  "language": "English",
+  "voice": {
+    "id": "TX3LPaxmHKxFdv7VOQHJ",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.36,
+      "similarity_boost": 0.82,
+      "style": 0.42,
+      "use_speaker_boost": true,
+      "speed": 1.0
+    }
+  },
+  "cast": ["haru", "sari", "girl", "watch", "elder", "villagers"],
+  "beats": [
+    {
+      "n": 1,
+      "beat": "Hook",
+      "text": "At half past one, three knocks moved door to door. By morning, every porch was swept clean.",
+      "size": "wide",
+      "picture": "Night wide of the lane; three soft knocks pass from door to door; brooms lean by clean porches."
+    },
+    {
+      "n": 2,
+      "beat": "Setup",
+      "text": "We are early risers. We dry rice, haul water, mend fences, and keep night watch in shifts.",
+      "size": "wide montage",
+      "picture": "Dawn montage: rice on mats, buckets at the well, fence repair, watch lanterns cleaned."
+    },
+    {
+      "n": 3,
+      "beat": "Rule",
+      "text": "The watch had one rule. If something knocks after midnight, do not open. Shine the light.",
+      "size": "medium close",
+      "picture": "Watchman's hand on a lantern; the rule is shown, never written; the lane stays dark behind him."
+    },
+    {
+      "n": 4,
+      "beat": "Knock 1",
+      "text": "The first knock came at the well. Pak Haru saw a small shape at the edge of his flashlight beam.",
+      "size": "wide",
+      "picture": "Well at night; flashlight beam finds a small silhouette just outside the light; bucket rope moves."
+    },
+    {
+      "n": 5,
+      "beat": "Clue 1",
+      "text": "It vanished. The bucket was full. A child's sandal lay in the mud, still wet.",
+      "size": "insert",
+      "picture": "Empty beam; full bucket; rope swings; small sandal in wet mud; no footprints lead away."
+    },
+    {
+      "n": 6,
+      "beat": "Reaction",
+      "text": "He told the others. They laughed, then checked their locks.",
+      "size": "medium group",
+      "picture": "Porch gathering; nervous laughter; hands quietly testing door latches."
+    },
+    {
+      "n": 7,
+      "beat": "Knock 2",
+      "text": "The next knock came at the rice barn. The door was open. The sacks were stacked by the door, neat as a shop.",
+      "size": "wide",
+      "picture": "Rice barn at night; door ajar; sacks stacked neatly; watchmen enter low and slow."
+    },
+    {
+      "n": 8,
+      "beat": "Clue 2",
+      "text": "One sack was missing. Small handprints marked the scale.",
+      "size": "macro insert",
+      "picture": "Close insert: one gap in the stack; tiny handprints in rice dust on the scale."
+    },
+    {
+      "n": 9,
+      "beat": "Meeting",
+      "text": "The village met. Old rules: leave a lamp. Do not say your name. Do not answer the third knock after midnight.",
+      "size": "wide",
+      "picture": "Communal hall; lanterns; elders speak; listeners lean in; no text, only faces and gestures."
+    },
+    {
+      "n": 10,
+      "beat": "Trap",
+      "text": "The watchmen set a rope net by the hall. Pak Haru carried a bell and a brick.",
+      "size": "medium wide",
+      "picture": "Watchmen rig a net across the hall doorway; bell in Pak Haru's hand; rope loops on the floor."
+    },
+    {
+      "n": 11,
+      "beat": "Storm",
+      "text": "The third night, a storm came. Three knocks hit the communal hall. The lanterns went out one by one.",
+      "size": "wide",
+      "picture": "Rain hammers the roof; three knocks; lanterns die in sequence; breath fogs; people go still."
+    },
+    {
+      "n": 12,
+      "beat": "Alarm",
+      "text": "The watchmen struck the hollow log three times. Doors opened. Flashlights came out.",
+      "size": "wide",
+      "picture": "Watch post; hollow log struck; doors open along the lane; flashlight beams cross in rain."
+    },
+    {
+      "n": 13,
+      "beat": "Chase",
+      "text": "A small figure in a yellow dress ran through the rain. The net caught Pak Haru. The girl kept running.",
+      "size": "dynamic wide",
+      "picture": "Rain-blurred small figure; net drops on Pak Haru; bell clatters; girl slips between flashlight beams."
+    },
+    {
+      "n": 14,
+      "beat": "Escape",
+      "text": "The girl slipped into the empty house at the end of the lane.",
+      "size": "wide",
+      "picture": "Empty house door swings; wet small footprints cross the threshold; flashlights arrive late."
+    },
+    {
+      "n": 15,
+      "beat": "Search",
+      "text": "The watchmen followed. Dust. A table. Drawings pinned to the wall.",
+      "size": "wide",
+      "picture": "Empty house interior; dust in flashlight beams; small table; crayon drawings pinned to the wall."
+    },
+    {
+      "n": 16,
+      "beat": "Drawings",
+      "text": "The village in crayon: well, barn, hall, bridge. Every house had a name. Every name had a smile.",
+      "size": "macro",
+      "picture": "Drawings fill the frame; well, barn, hall, bridge; smiling stick figures; tiny doors drawn beside them."
+    },
+    {
+      "n": 17,
+      "beat": "Midpoint",
+      "text": "One drawing showed a girl at the communal table. The chair beside her was empty. Under it, a tiny clock with no hands.",
+      "size": "insert",
+      "picture": "One drawing held longer; girl at a table; empty chair; under it, a tiny crayon clock with no hands. No on-screen text."
+    },
+    {
+      "n": 18,
+      "beat": "Discovery",
+      "text": "Behind a curtain of sacks, a small bed. A doll. A small feverish girl, breathing fast.",
+      "size": "medium",
+      "picture": "Sacks pulled aside; nest of blankets; doll; small girl curled up; shallow fast breathing."
+    },
+    {
+      "n": 19,
+      "beat": "Recognition",
+      "text": "Mak Sari sat down. The girl used to live here. Her family left before harvest. She was told to wait for the truck.",
+      "size": "medium close",
+      "picture": "Mak Sari lowers herself onto a chair; her face changes; the drawings soften in the flashlight."
+    },
+    {
+      "n": 20,
+      "beat": "Backstory",
+      "text": "The village was busy. No one said goodbye. No one checked the house.",
+      "size": "memory wide",
+      "picture": "Empty house in memory-light; packed cart; harvest hands busy; a small hand at a window."
+    },
+    {
+      "n": 21,
+      "beat": "Guilt",
+      "text": "She borrowed rice, water, and warmth. She swept porches to pay. Not haunting. Surviving.",
+      "size": "insert triptych",
+      "picture": "Rice sack, water bucket, thin blanket; each object lands as evidence; no ghost imagery."
+    },
+    {
+      "n": 22,
+      "beat": "Turn",
+      "text": "So the knocking was not a warning. It was a question.",
+      "size": "close",
+      "picture": "Close on Mak Sari; she looks toward the lane; the hall behind her goes quiet."
+    },
+    {
+      "n": 23,
+      "beat": "Decision",
+      "text": "The village did not set a trap. It set a table in the hall.",
+      "size": "wide",
+      "picture": "Net pulled down; long table set; chairs carried in from porches; rain drips from roofs."
+    },
+    {
+      "n": 24,
+      "beat": "Invitation",
+      "text": "One extra chair. One extra cup. One lamp by the door.",
+      "size": "medium",
+      "picture": "Table end; one small chair added; one cup placed; lamp set by the open door."
+    },
+    {
+      "n": 25,
+      "beat": "Call",
+      "text": "Mak Sari walked to the empty house and called the girl's name.",
+      "size": "wide",
+      "picture": "Mak Sari walks the lane alone; lanterns on both sides; she stops at the empty house."
+    },
+    {
+      "n": 26,
+      "beat": "Wait",
+      "text": "The storm stopped. The lane stayed quiet. The lanterns burned. The rice still went cold.",
+      "size": "wide",
+      "picture": "Wide lane; full table in foreground; steam leaves the rice; nobody speaks."
+    },
+    {
+      "n": 27,
+      "beat": "Knock 3",
+      "text": "Then three knocks came from the empty chair.",
+      "size": "close insert",
+      "picture": "Empty chair at the table; three knocks move the cup; everyone freezes."
+    },
+    {
+      "n": 28,
+      "beat": "Line",
+      "text": "Mak Sari said, \"You are late.\"",
+      "size": "close",
+      "picture": "Mak Sari's face; she speaks without fear; the empty chair waits beside her."
+    },
+    {
+      "n": 29,
+      "beat": "Reveal",
+      "text": "The chair moved. A small girl in a yellow dress climbed onto it. She smiled.",
+      "size": "medium",
+      "picture": "Chair slides back; small girl in yellow climbs up; first clear look at her face; she smiles."
+    },
+    {
+      "n": 30,
+      "beat": "Meal",
+      "text": "She ate with both hands. She laughed at the wrong jokes. She passed the cups.",
+      "size": "wide",
+      "picture": "Communal table; girl eats; villagers laugh; cups pass hand to hand; warm lantern light."
+    },
+    {
+      "n": 31,
+      "beat": "New rule",
+      "text": "The village never counted chairs again. They counted who was missing.",
+      "size": "wide",
+      "picture": "Wide table; every chair filled; one empty cup still set; Mak Sari watches the girl."
+    },
+    {
+      "n": 32,
+      "beat": "Final",
+      "text": "And if a small girl asks to stay, say yes. She only borrowed the chair.",
+      "size": "close",
+      "picture": "Final close-up; girl in yellow at the table; she hugs the doll; end on her smile."
+    }
+  ]
+}
