@@ -18,3 +18,4 @@ export * from './sets/schematic';
 export * from './sets/bedroom';
 export * from './sets/shore';
 export * from './sets/reef';
+export * from './sets/village';

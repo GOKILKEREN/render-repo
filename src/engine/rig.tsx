@@ -29,7 +29,7 @@ export type Look = {
   shoe: string;
   face: string;
   hair: string;
-  extra?: 'hood' | 'curls' | 'bunches' | 'bob' | 'suit';
+  extra?: 'hood' | 'curls' | 'bunches' | 'bob' | 'suit' | 'cap' | 'kerchief';
 };
 export type CastName = 'pip' | 'pipHood' | 'pipInk' | 'mo' | 'sis' | 'mom' | 'suit';
 export const LOOKS: Record<CastName, Look> = {
@@ -368,7 +368,7 @@ export const Hero: React.FC<{ pose: Pose; shadow?: number; rimId?: string; look?
     <g transform={`rotate(${pose.tilt}) rotate(${pose.headTilt} 0 ${HEAD.y + 40})`}>
       <circle cx={HEAD.x} cy={HEAD.y} r={HEAD.r} fill={L.skin} stroke={L.line} strokeWidth={4} />
       <path d={`M ${HEAD.x + 14} ${HEAD.y + 58} A ${HEAD.r} ${HEAD.r} 0 0 0 ${HEAD.x + 60} ${HEAD.y + 14} A 70 70 0 0 1 ${HEAD.x + 14} ${HEAD.y + 58} Z`} fill={L.skinShade} />
-      {L.extra === 'bunches' || L.extra === 'bob' || L.extra === 'suit' ? null : (
+      {L.extra === 'bunches' || L.extra === 'bob' || L.extra === 'suit' || L.extra === 'cap' || L.extra === 'kerchief' ? null : (
         <path transform={`translate(${-pose.yaw * 16} 0)`} d={`M -6 ${HEAD.y - 60} q 10 -26 30 -18 q -16 2 -14 16 q -8 -10 -16 2 Z`} fill={L.hair} />
       )}
       {L.extra === 'bunches' ? (
@@ -397,6 +397,23 @@ export const Hero: React.FC<{ pose: Pose; shadow?: number; rimId?: string; look?
       {L.extra === 'suit' ? (
         // short combed-back hair with a hard side parting
         <path transform={`translate(${-pose.yaw * 14} 0)`} d={`M -60 ${HEAD.y - 18} Q -64 ${HEAD.y - 70} 4 ${HEAD.y - 68} Q 64 ${HEAD.y - 64} 60 ${HEAD.y - 18} Q 52 ${HEAD.y - 44} 18 ${HEAD.y - 46} L 12 ${HEAD.y - 54} L 6 ${HEAD.y - 46} Q -44 ${HEAD.y - 46} -60 ${HEAD.y - 18} Z`} fill={L.hair} />
+      ) : null}
+      {L.extra === 'cap' ? (
+        // a soft watch cap with a short brim: the village night-watch silhouette
+        <g transform={`translate(${-pose.yaw * 12} 0)`}>
+          <path d={`M -58 ${HEAD.y - 24} Q -62 ${HEAD.y - 74} 0 ${HEAD.y - 76} Q 62 ${HEAD.y - 74} 58 ${HEAD.y - 24} Q 38 ${HEAD.y - 44} 14 ${HEAD.y - 40} Q 0 ${HEAD.y - 48} -14 ${HEAD.y - 40} Q -38 ${HEAD.y - 44} -58 ${HEAD.y - 24} Z`} fill={L.hair} />
+          <path d={`M -62 ${HEAD.y - 28} Q -66 ${HEAD.y - 82} 0 ${HEAD.y - 86} Q 66 ${HEAD.y - 82} 62 ${HEAD.y - 28} Q 42 ${HEAD.y - 52} 0 ${HEAD.y - 54} Q -42 ${HEAD.y - 52} -62 ${HEAD.y - 28} Z`} fill={L.accent} stroke={L.line} strokeWidth={4} strokeLinejoin="round" />
+          <path d={`M -60 ${HEAD.y - 30} Q 0 ${HEAD.y - 22} 62 ${HEAD.y - 32} Q 52 ${HEAD.y - 16} 30 ${HEAD.y - 14} L -36 ${HEAD.y - 14} Q -54 ${HEAD.y - 16} -60 ${HEAD.y - 30} Z`} fill={L.jacketShade} stroke={L.line} strokeWidth={4} />
+          <circle cx={0} cy={HEAD.y - 82} r={7} fill={L.jacketShade} stroke={L.line} strokeWidth={3} />
+        </g>
+      ) : null}
+      {L.extra === 'kerchief' ? (
+        // a headscarf tied at the back, with a little knot; the face stays clear
+        <g transform={`translate(${-pose.yaw * 10} 0)`}>
+          <path d={`M -66 ${HEAD.y + 18} Q -78 ${HEAD.y - 70} 0 ${HEAD.y - 78} Q 78 ${HEAD.y - 70} 66 ${HEAD.y + 18} Q 48 ${HEAD.y - 8} 34 ${HEAD.y - 26} Q 12 ${HEAD.y - 40} -12 ${HEAD.y - 40} Q -36 ${HEAD.y - 28} -48 ${HEAD.y - 6} Q -58 ${HEAD.y + 8} -66 ${HEAD.y + 18} Z`} fill={L.accent} stroke={L.line} strokeWidth={4} strokeLinejoin="round" />
+          <path d={`M -58 ${HEAD.y - 22} Q 0 ${HEAD.y - 46} 58 ${HEAD.y - 22}`} stroke={L.jacketShade} strokeWidth={4} fill="none" opacity={0.7} />
+          <path d={`M 48 ${HEAD.y + 8} Q 72 ${HEAD.y + 18} 66 ${HEAD.y + 42} Q 54 ${HEAD.y + 30} 42 ${HEAD.y + 26} Z`} fill={L.accent} stroke={L.line} strokeWidth={3} />
+        </g>
       ) : null}
       <Face expr={pose.expr} blink={pose.blink} look={pose.look} glasses={pose.glasses} yaw={pose.yaw} ink={L.face} glint={pose.glint} glintColor={pose.glintColor} />
       {L.extra === 'curls'
