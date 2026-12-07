@@ -55,8 +55,12 @@ jobs:
           curl -L -o glfw-2.7.9.zip https://github.com/glfw/glfw-legacy/archive/refs/tags/2.7.9.zip
           unzip -q glfw-2.7.9.zip
           cd glfw-legacy-2.7.9
-          # GLFW2 static lib must be PIC for linking into shared cocos2d lib
-          make x11 CFLAGS='-O2 -Wall -fPIC'
+          # Generate x11 makefiles (build may fail; we only need generated files)
+          make x11 || true
+          # Ensure PIC for static lib (cocos2d links into shared object)
+          sed -i 's/^CFLAGS *=.*/CFLAGS = -O2 -Wall -fPIC/' lib/x11/Makefile.x11
+          make x11-clean || true
+          make x11
           sudo make x11-install
           sudo ldconfig
           ls -la /usr/local/include/GL/glfw.h /usr/local/lib/libglfw.a || true
