@@ -59,7 +59,7 @@ jobs:
           make x11
           # Rebuild static lib with PIC (required for shared libcocos2d.so)
           sed -i 's/^CFLAGS *=.*/CFLAGS = -O2 -Wall -fPIC/' lib/x11/Makefile.x11
-          rm -f lib/x11/*.o lib/x11/libglfw.a lib/x11/libglfw.so
+          make -C lib/x11 -f Makefile.x11 clean
           make -C lib/x11 -f Makefile.x11
           sudo make x11-install
           sudo ldconfig
