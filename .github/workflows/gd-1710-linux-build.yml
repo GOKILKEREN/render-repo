@@ -1,0 +1,105 @@
+name: GD 1.710 Linux Build Test
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/gd-1710-linux-build.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    steps:
+      - name: Checkout render-repo (workflow host)
+        uses: actions/checkout@v4
+
+      - name: Install Linux dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential \
+            cmake \
+            make \
+            g++ \
+            git \
+            pkg-config \
+            libx11-dev \
+            libxmu-dev \
+            libglu1-mesa-dev \
+            libgl2ps-dev \
+            libxi-dev \
+            libglfw3-dev \
+            libzip-dev \
+            libcurl4-gnutls-dev \
+            libfontconfig1-dev \
+            libsqlite3-dev \
+            libglew-dev \
+            libgl1-mesa-dev \
+            libegl1-mesa-dev \
+            libgles2-mesa-dev \
+            zlib1g-dev \
+            libpng-dev \
+            libjpeg-dev \
+            libtiff-dev \
+            libwebp-dev \
+            libfreetype6-dev
+
+      - name: Clone cocos2d-x fork (includes GD submodule)
+        run: |
+          set -euxo pipefail
+          git clone --recursive https://github.com/aloaf812/cocos2d-x.git /tmp/cocos2d-x
+          cd /tmp/cocos2d-x
+          git status
+          git submodule status --recursive || true
+          ls -la projects/GD | head -20
+
+      - name: Show project info
+        run: |
+          set -euxo pipefail
+          cd /tmp/cocos2d-x
+          echo "== cocos2d-x commit =="
+          git rev-parse HEAD
+          echo "== GD submodule commit =="
+          git -C projects/GD rev-parse HEAD
+          echo "== proj.linux =="
+          ls -la projects/GD/proj.linux
+
+      - name: Build cocos2d-x Linux deps/libs
+        run: |
+          set -euxo pipefail
+          cd /tmp/cocos2d-x
+          export MAKEFLAGS=-j4
+          # Build required libraries in debug mode (matches GD proj.linux Makefile)
+          make -C external/Box2D/proj.linux DEBUG=1
+          make -C external/chipmunk/proj.linux DEBUG=1
+          make -C cocos2dx/proj.linux DEBUG=1
+          make -C CocosDenshion/proj.linux DEBUG=1
+          make -C extensions/proj.linux DEBUG=1
+
+      - name: Build GD 1.710 (proj.linux)
+        run: |
+          set -euxo pipefail
+          cd /tmp/cocos2d-x/projects/GD/proj.linux
+          export MAKEFLAGS=-j4
+          make DEBUG=1
+
+      - name: Collect artifacts
+        if: always()
+        run: |
+          set -euxo pipefail
+          mkdir -p /tmp/artifacts
+          # Collect binary if built
+          find /tmp/cocos2d-x/projects/GD/proj.linux -maxdepth 4 -type f \( -name "GeometryDash*" -o -name "*.so" -o -name "*.a" \) -exec cp -v {} /tmp/artifacts/ \; || true
+          # Collect logs/build outputs listing
+          find /tmp/cocos2d-x/projects/GD/proj.linux -maxdepth 4 -type f | sort > /tmp/artifacts/gd-proj-files.txt || true
+          find /tmp/cocos2d-x/lib/linux -maxdepth 3 -type f | sort > /tmp/artifacts/cocos-libs.txt || true
+          ls -la /tmp/artifacts
+
+      - name: Upload build artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gd-1710-linux-build
+          path: /tmp/artifacts
+          if-no-files-found: warn
