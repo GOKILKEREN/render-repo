@@ -24,12 +24,15 @@ jobs:
             g++ \
             git \
             pkg-config \
+            xorg-dev \
             libx11-dev \
             libxmu-dev \
+            libxrandr-dev \
+            libxinerama-dev \
+            libxcursor-dev \
             libglu1-mesa-dev \
             libgl2ps-dev \
             libxi-dev \
-            libglfw3-dev \
             libzip-dev \
             libcurl4-gnutls-dev \
             libfontconfig1-dev \
@@ -44,6 +47,20 @@ jobs:
             libtiff-dev \
             libwebp-dev \
             libfreetype6-dev
+
+      - name: Build and install GLFW2 (legacy GL/glfw.h)
+        run: |
+          set -euxo pipefail
+          cd /tmp
+          curl -L -o glfw-2.7.9.zip https://github.com/glfw/glfw-legacy/archive/refs/tags/2.7.9.zip
+          unzip -q glfw-2.7.9.zip
+          cd glfw-legacy-2.7.9
+          # GLFW2 uses make-based build; x11 is the default target on Linux
+          make x11
+          sudo make x11-install
+          sudo ldconfig
+          # Provide common pkg names some makefiles may look for
+          ls -la /usr/local/include/GL/glfw.h || true
 
       - name: Clone cocos2d-x fork (includes GD submodule)
         run: |
